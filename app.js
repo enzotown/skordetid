@@ -224,7 +224,7 @@ function layout() {
   L.again = { x: W * 0.5, y: H - br - 22 * U, r: br };
 
   L.suns = [0, 1, 2].map(i => ({
-    x: 26 * U + 22 * U + i * 42 * U,
+    x: 80 + 27 * U + i * 42 * U,
     y: 30 * U, r: 15 * U
   }));
   L.starSlots = [0, 1, 2].map(i => ({ x: W - 26 * U - 22 * U - (2 - i) * 40 * U, y: 30 * U, r: 16 * U }));
