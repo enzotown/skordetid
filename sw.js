@@ -1,4 +1,4 @@
-const CACHE = 'kotten-skordetid-v4';
+const CACHE = 'kotten-skordetid-v5';
 const ASSETS = ["sma-ljud.js", "./", "app.js", "icon-180.png", "icon-512.png", "index.html", "kotten.js", "larare.html", "manifest.webmanifest", "ljud/lines.js", "ljud/rosten.js"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
