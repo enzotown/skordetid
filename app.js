@@ -6,6 +6,8 @@
 'use strict';
 
 const cv = document.getElementById('c');
+// Skolappar's snippet (kotten.js from skolappar.org): anonymous counts of rounds for class mode
+const report = (name, value) => window.skolappar?.event(name, value);
 const ctx = cv.getContext('2d');
 const live = document.getElementById('sr');
 
@@ -249,12 +251,14 @@ function newBush() {
   G.day = 1; G.stars = 0; G.phase = 'plocka';
   G.night = 0; G.nightDir = 0; G.nightHold = 0;
   G.pending = 0; G.pendingFn = null;
+  G.picks = 0; G.greenTaps = 0;
   layout();
 }
 
 function startGame() {
   newBush();
   G.screen = 'spel';
+  report('round_start');
   audio();
   sfx.star();
   say('Plocka bara de mogna bären. De gröna får sitta kvar.', true);
@@ -265,6 +269,7 @@ function ripe() { return G.berries.filter(b => !b.picked && b.left <= 0); }
 function pick(b) {
   if (b.picked || b.left > 0) return;
   b.picked = true;
+  G.picks++;
   G.fly.push({ b, x0: b.x, y0: b.y, t: 0, dur: 0.46, landed: false });
   sfx.plock();
   say('Mums, ett moget bär!', true);
@@ -277,9 +282,11 @@ function pick(b) {
 
 function green(b) {
   b.wob = 1;
+  G.greenTaps++;
   sfx.nej();
   if (G.t - G.lastGreenSaid > 2.2) {
     G.lastGreenSaid = G.t;
+    report('hint');
     say('Den är grön. Den får sitta kvar.', true);
   }
 }
@@ -330,6 +337,7 @@ function dawn() {
 }
 
 function fest() {
+  report('round_done', Math.round(G.picks * 100 / Math.max(1, G.picks + G.greenTaps)));
   G.phase = 'fest';
   G.festT = 0;
   sfx.win();
